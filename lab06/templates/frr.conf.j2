@@ -1,0 +1,18 @@
+frr defaults traditional
+hostname {{ inventory_hostname }}
+ip forwarding
+!
+{% for i in interfaces %}
+interface {{ i.name }}
+ ip address {{ i.ip }}
+ ip ospf area 0
+{% if i.passive is defined %}
+ ip ospf passive
+{% endif %}
+{% if i.cost is defined %}
+ ip ospf cost {{ i.cost }}
+{% endif %}
+!
+{% endfor %}
+router ospf
+ ospf router-id {{ router_id }}

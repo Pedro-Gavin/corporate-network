@@ -1,0 +1,28 @@
+- name: Configure OSPF routers
+  hosts: routers
+  gather_facts: false
+
+  tasks:
+    - name: Generate the FRR configuration
+      ansible.builtin.template:
+        src: templates/frr.conf.j2
+        dest: /etc/frr/frr.conf
+        owner: frr
+        group: frr
+        mode: "0640"
+      notify: Reload FRR
+
+    - name: Apply pending changes now
+      ansible.builtin.meta: flush_handlers
+
+    - name: Check that OSPF has two neighbors
+      ansible.builtin.command: vtysh -c "show ip ospf neighbor"
+      register: neighbors
+      until: neighbors.stdout.count("Full/") == 2
+      retries: 20
+      delay: 5
+      changed_when: false
+
+  handlers:
+    - name: Reload FRR
+      ansible.builtin.command: /usr/lib/frr/frr-reload.py --reload /etc/frr/frr.conf

@@ -10,6 +10,8 @@ Multi-site company network simulated with [Containerlab](https://containerlab.de
 | [lab02](lab02/) | OSPF | Three sites with dynamic routing and automatic failover |
 | [lab03](lab03/) | Firewall | Employee, server and guest networks isolated with nftables |
 | [lab04](lab04/) | DHCP and DNS | Automatic addressing and name resolution with dnsmasq |
+| [tests](tests/) | Automated testing | Firewall policy of lab 03 checked with pytest and GitHub Actions |
+| [lab06](lab06/) | Automation | OSPF routers configured from a single template with Ansible |
 
 Each folder contains the topology file, the configuration and a README with the addressing plan, usage and troubleshooting notes.
 
@@ -24,6 +26,7 @@ The firewall policy of lab 03 is checked with [8 automated tests](tests/). GitHu
 - **nftables** for packet filtering and NAT
 - **dnsmasq** for DHCP and DNS
 - **pytest** and **GitHub Actions** for automated testing
+- **Ansible** for configuration management
 - **Alpine Linux** for the end hosts
 
 ## Getting started
@@ -36,3 +39,5 @@ Clone the repository and follow the README of the lab you want to run:
 - [Lab 02: OSPF with automatic failover](lab02/)
 - [Lab 03: Network segmentation with nftables](lab03/)
 - [Lab 04: DHCP and DNS with dnsmasq](lab04/)
+- [Automated firewall tests](tests/)
+- [Lab 06: Router configuration with Ansible](lab06/)
