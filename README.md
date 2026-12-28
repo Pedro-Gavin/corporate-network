@@ -9,6 +9,7 @@ Multi-site company network simulated with [Containerlab](https://containerlab.de
 | [lab01](lab01/) | Static routing | Two sites connected with manually defined routes |
 | [lab02](lab02/) | OSPF | Three sites with dynamic routing and automatic failover |
 | [lab03](lab03/) | Firewall | Employee, server and guest networks isolated with nftables |
+| [lab04](lab04/) | DHCP and DNS | Automatic addressing and name resolution with dnsmasq |
 
 Each folder contains the topology file, the configuration and a README with the addressing plan, usage and troubleshooting notes.
 
@@ -17,6 +18,7 @@ Each folder contains the topology file, the configuration and a README with the 
 - **Containerlab** and **Docker** to build the topologies
 - **FRRouting** as the routing software
 - **nftables** for packet filtering and NAT
+- **dnsmasq** for DHCP and DNS
 - **Alpine Linux** for the end hosts
 
 ## Getting started
@@ -28,3 +30,4 @@ Clone the repository and follow the README of the lab you want to run:
 - [Lab 01: Static routing](lab01/)
 - [Lab 02: OSPF with automatic failover](lab02/)
 - [Lab 03: Network segmentation with nftables](lab03/)
+- [Lab 04: DHCP and DNS with dnsmasq](lab04/)

@@ -1,0 +1,36 @@
+name: lab04
+topology:
+  defaults:
+    kind: linux
+    image: alpine:latest
+  nodes:
+    sw:
+      exec:
+        - brctl addbr br0
+        - brctl addif br0 eth1
+        - brctl addif br0 eth2
+        - brctl addif br0 eth3
+        - brctl addif br0 eth4
+        - ip link set br0 up
+    dns:
+      binds:
+        - dnsmasq.conf:/dnsmasq.conf
+      exec:
+        - ip addr add 10.4.0.2/24 dev eth1
+        - apk add --no-cache dnsmasq
+        - dnsmasq -C /dnsmasq.conf
+    web:
+      image: nginx:alpine
+      exec:
+        - ip addr add 10.4.0.10/24 dev eth1
+    pc1:
+      exec:
+        - umount /etc/resolv.conf
+    pc2:
+      exec:
+        - umount /etc/resolv.conf
+  links:
+    - endpoints: ["sw:eth1", "dns:eth1"]
+    - endpoints: ["sw:eth2", "web:eth1"]
+    - endpoints: ["sw:eth3", "pc1:eth1"]
+    - endpoints: ["sw:eth4", "pc2:eth1"]
