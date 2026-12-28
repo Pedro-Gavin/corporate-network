@@ -1,0 +1,38 @@
+name: Firewall tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          bash -c "$(curl -sL https://get.containerlab.dev)"
+
+      - name: Deploy lab 03
+        working-directory: lab03
+        run: sudo containerlab deploy -t lab03.clab.yml
+
+      - name: Run tests
+        run: python -m pytest -v tests
+
+      - name: Show firewall rules if something fails
+        if: failure()
+        run: docker exec clab-lab03-fw nft list ruleset

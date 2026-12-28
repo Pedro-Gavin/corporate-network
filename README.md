@@ -13,12 +13,17 @@ Multi-site company network simulated with [Containerlab](https://containerlab.de
 
 Each folder contains the topology file, the configuration and a README with the addressing plan, usage and troubleshooting notes.
 
+## Automated tests
+ 
+The firewall policy of lab 03 is checked with [8 automated tests](tests/). GitHub Actions deploys the lab and runs them on every push.
+
 ## Tools
 
 - **Containerlab** and **Docker** to build the topologies
 - **FRRouting** as the routing software
 - **nftables** for packet filtering and NAT
 - **dnsmasq** for DHCP and DNS
+- **pytest** and **GitHub Actions** for automated testing
 - **Alpine Linux** for the end hosts
 
 ## Getting started
