@@ -1,0 +1,40 @@
+name: lab03
+topology:
+  defaults:
+    kind: linux
+    image: alpine:latest
+  nodes:
+    fw:
+      binds:
+        - firewall.nft:/firewall.nft
+      exec:
+        - ip addr add 10.1.10.1/24 dev eth1
+        - ip addr add 10.1.20.1/24 dev eth2
+        - ip addr add 10.1.30.1/24 dev eth3
+        - ip addr add 203.0.113.1/24 dev eth4
+        - apk add --no-cache nftables
+        - nft -f /firewall.nft
+    empleado:
+      exec:
+        - ip addr add 10.1.10.10/24 dev eth1
+        - ip route add 10.1.0.0/16 via 10.1.10.1
+        - ip route add 203.0.113.0/24 via 10.1.10.1
+    servidor:
+      image: nginx:alpine
+      exec:
+        - ip addr add 10.1.20.10/24 dev eth1
+        - ip route add 10.1.0.0/16 via 10.1.20.1
+        - ip route add 203.0.113.0/24 via 10.1.20.1
+    invitado:
+      exec:
+        - ip addr add 10.1.30.10/24 dev eth1
+        - ip route add 10.1.0.0/16 via 10.1.30.1
+        - ip route add 203.0.113.0/24 via 10.1.30.1
+    internet:
+      exec:
+        - ip addr add 203.0.113.10/24 dev eth1
+  links:
+    - endpoints: ["fw:eth1", "empleado:eth1"]
+    - endpoints: ["fw:eth2", "servidor:eth1"]
+    - endpoints: ["fw:eth3", "invitado:eth1"]
+    - endpoints: ["fw:eth4", "internet:eth1"]

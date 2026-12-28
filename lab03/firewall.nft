@@ -1,0 +1,25 @@
+table inet firewall
+delete table inet firewall
+
+table inet firewall {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+
+    ct state established,related accept
+
+    iifname "eth1" oifname "eth2" tcp dport 80 accept
+    iifname "eth1" oifname "eth4" accept
+    iifname "eth3" oifname "eth4" accept
+  }
+
+  chain postrouting {
+    type nat hook postrouting priority 100;
+    oifname "eth4" masquerade
+  }
+
+ chain input {
+   type filter hook input priority 0; policy accept;
+   
+   iifname "eth3" drop
+ }
+}
