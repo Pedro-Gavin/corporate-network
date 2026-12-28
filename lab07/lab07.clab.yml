@@ -1,0 +1,44 @@
+name: lab07
+topology:
+  defaults:
+    kind: linux
+    image: alpine:latest
+  nodes:
+    sw1:
+      binds:
+        - sw1.sh:/config.sh
+      exec:
+        - sh /config.sh
+    sw2:
+      binds:
+        - sw2.sh:/config.sh
+      exec:
+        - sh /config.sh
+    r1:
+      binds:
+        - r1.sh:/config.sh
+      exec:
+        - sh /config.sh
+    ventas1:
+      exec:
+        - ip addr add 10.7.10.11/24 dev eth1
+        - ip route add 10.7.0.0/16 via 10.7.10.1
+    ventas2:
+      exec:
+        - ip addr add 10.7.10.12/24 dev eth1
+        - ip route add 10.7.0.0/16 via 10.7.10.1
+    admin1:
+      exec:
+        - ip addr add 10.7.20.11/24 dev eth1
+        - ip route add 10.7.0.0/16 via 10.7.20.1
+    admin2:
+      exec:
+        - ip addr add 10.7.20.12/24 dev eth1
+        - ip route add 10.7.0.0/16 via 10.7.20.1
+  links:
+    - endpoints: ["sw1:eth1", "ventas1:eth1"]
+    - endpoints: ["sw1:eth2", "admin1:eth1"]
+    - endpoints: ["sw1:eth3", "sw2:eth3"]
+    - endpoints: ["sw1:eth4", "r1:eth1"]
+    - endpoints: ["sw2:eth1", "ventas2:eth1"]
+    - endpoints: ["sw2:eth2", "admin2:eth1"]
