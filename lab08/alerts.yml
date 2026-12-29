@@ -1,0 +1,13 @@
+groups:
+  - name: network
+    rules:
+      - alert: LinkDown
+        expr: node_network_up{device=~"eth[1-3]"} == 0
+        for: 10s
+        annotations:
+          summary: "Link {{ $labels.device }} is down on {{ $labels.router }}"
+      - alert: RouterDown
+        expr: up == 0
+        for: 10s
+        annotations:
+          summary: "Router {{ $labels.router }} is down"

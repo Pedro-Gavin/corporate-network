@@ -4,6 +4,10 @@
 
 Multi-site company network simulated with [Containerlab](https://containerlab.dev) and Linux containers. Each lab is defined as code and can be deployed with a single command.
 
+![Grafana dashboard during a link failure](lab08/images/failover.png)
+ 
+A link is cut and OSPF moves the traffic to another path, as seen in [lab 08](lab08/).
+
 ## Labs
 
 | Lab | Topic | What it shows |
@@ -15,6 +19,7 @@ Multi-site company network simulated with [Containerlab](https://containerlab.de
 | [tests](tests/) | Automated testing | Firewall policy of lab 03 checked with pytest and GitHub Actions |
 | [lab06](lab06/) | Automation | OSPF routers configured from a single template with Ansible |
 | [lab07](lab07/) | VLANs | Departments isolated across two switches, with 802.1Q trunks and inter-VLAN routing |
+| [lab08](lab08/) | Monitoring | Live dashboard and alerts for routers and links with Prometheus and Grafana |
 
 Each folder contains the topology file, the configuration and a README with the addressing plan, usage and troubleshooting notes.
 
@@ -31,6 +36,7 @@ The firewall policy of lab 03 is checked with [8 automated tests](tests/). GitHu
 - **dnsmasq** for DHCP and DNS
 - **pytest** and **GitHub Actions** for automated testing
 - **Ansible** for configuration management
+- **Prometheus** and **Grafana** for monitoring
 - **Alpine Linux** for the end hosts
 
 ## Getting started
@@ -46,3 +52,4 @@ Clone the repository and follow the README of the lab you want to run:
 - [Automated firewall tests](tests/)
 - [Lab 06: Router configuration with Ansible](lab06/)
 - [Lab 07: VLANs and inter-VLAN routing](lab07/)
+- [Lab 08: Network monitoring with Prometheus and Grafana](lab08/)

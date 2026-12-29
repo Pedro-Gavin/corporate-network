@@ -1,0 +1,70 @@
+name: lab08
+topology:
+  defaults:
+    kind: linux
+  nodes:
+    r1:
+      image: quay.io/frrouting/frr:10.2.1
+      binds:
+        - ../lab02/daemons:/etc/frr/daemons
+        - ../lab02/r1/frr.conf:/etc/frr/frr.conf
+        - monitor.sh:/monitor.sh
+      exec:
+        - sh /monitor.sh
+    r2:
+      image: quay.io/frrouting/frr:10.2.1
+      binds:
+        - ../lab02/daemons:/etc/frr/daemons
+        - ../lab02/r2/frr.conf:/etc/frr/frr.conf
+        - monitor.sh:/monitor.sh
+      exec:
+        - sh /monitor.sh
+    r3:
+      image: quay.io/frrouting/frr:10.2.1
+      binds:
+        - ../lab02/daemons:/etc/frr/daemons
+        - ../lab02/r3/frr.conf:/etc/frr/frr.conf
+        - monitor.sh:/monitor.sh
+      exec:
+        - sh /monitor.sh
+    pc1:
+      image: alpine:latest
+      exec:
+        - ip addr add 10.0.1.10/24 dev eth1
+        - ip route add 10.0.0.0/16 via 10.0.1.1
+    pc2:
+      image: alpine:latest
+      exec:
+        - ip addr add 10.0.2.10/24 dev eth1
+        - ip route add 10.0.0.0/16 via 10.0.2.1
+    pc3:
+      image: alpine:latest
+      exec:
+        - ip addr add 10.0.3.10/24 dev eth1
+        - ip route add 10.0.0.0/16 via 10.0.3.1
+    prometheus:
+      image: prom/prometheus:v3.17.0
+      binds:
+        - prometheus.yml:/etc/prometheus/prometheus.yml
+        - alerts.yml:/etc/prometheus/alerts.yml
+      ports:
+        - 127.0.0.1:9090:9090
+    grafana:
+      image: grafana/grafana:13.4.1
+      binds:
+        - grafana/datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml
+        - grafana/provider.yml:/etc/grafana/provisioning/dashboards/provider.yml
+        - grafana/network.json:/dashboards/network.json
+      env:
+        GF_AUTH_ANONYMOUS_ENABLED: "true"
+        GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+        GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /dashboards/network.json
+      ports:
+        - 127.0.0.1:3000:3000
+  links:
+    - endpoints: ["pc1:eth1", "r1:eth1"]
+    - endpoints: ["pc2:eth1", "r2:eth1"]
+    - endpoints: ["pc3:eth1", "r3:eth1"]
+    - endpoints: ["r1:eth2", "r2:eth2"]
+    - endpoints: ["r1:eth3", "r3:eth2"]
+    - endpoints: ["r2:eth3", "r3:eth3"]
